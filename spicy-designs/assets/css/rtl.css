@@ -1,0 +1,30 @@
+html[dir="rtl"] body {
+  direction: rtl;
+}
+
+html[dir="rtl"] .navbar-brand {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+html[dir="rtl"] .product-actions {
+  left: 12px;
+  right: auto;
+}
+
+html[dir="rtl"] .floating-whatsapp {
+  left: 16px;
+  right: auto;
+}
+
+html[dir="rtl"] .section-title {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .input-group > .btn {
+  border-radius: 8px 0 0 8px;
+}
+
+html[dir="rtl"] .input-group > .form-control {
+  border-radius: 0 8px 8px 0;
+}

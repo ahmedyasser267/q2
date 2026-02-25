@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product | SPICY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="assets/css/style.css" rel="stylesheet" />
+  <link href="assets/css/rtl.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-light navbar-luxury scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img class="logo-img" src="assets/images/logo/logo-black-bg.png" alt="SPICY logo" /></a>
+      <div class="d-flex gap-2 header-controls">
+        <button id="currencyToggle" class="btn btn-sm btn-outline-dark">EGP</button>
+        <button id="langAr" class="btn btn-sm btn-dark active">AR</button>
+        <button id="langEn" class="btn btn-sm btn-outline-dark">EN</button>
+        <a href="cart.html" class="btn btn-sm btn-outline-dark position-relative" data-open-cart><i class="bi bi-bag"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </nav>
+  <main class="py-5">
+    <div class="container mt-4">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <img id="productMainImage" class="w-100 rounded-4" src="assets/images/products/637388011_1501691351966751_6057974875434916319_n.jpg" alt="Product image" width="900" height="1200" loading="eager" />
+          <div class="row g-2 mt-2">
+            <div class="col-3"><img class="w-100 rounded-3 product-thumb" src="assets/images/products/637388011_1501691351966751_6057974875434916319_n.jpg" alt="Thumbnail 1" loading="lazy" /></div>
+            <div class="col-3"><img class="w-100 rounded-3 product-thumb" src="assets/images/products/637706209_1502215931914293_118602376007146453_n.jpg" alt="Thumbnail 2" loading="lazy" /></div>
+            <div class="col-3"><img class="w-100 rounded-3 product-thumb" src="assets/images/products/637874640_1502600091875877_4203720293613917962_n.jpg" alt="Thumbnail 3" loading="lazy" /></div>
+            <div class="col-3"><img class="w-100 rounded-3 product-thumb" src="assets/images/products/638647210_1502600088542544_2903916427365732122_n.jpg" alt="Thumbnail 4" loading="lazy" /></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <nav class="text-secondary small mb-2"><a href="index.html" class="text-secondary">Home</a> / <a href="shop.html" class="text-secondary">Shop</a> / <span data-ar="تفاصيل المنتج" data-en="Product Details">تفاصيل المنتج</span></nav>
+          <h1 id="productTitle" class="mb-2">Studio Hoodie Adults</h1>
+          <div class="mb-3 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> <span class="text-secondary">4.6 (129)</span></div>
+          <h3 class="luxury-gradient-text mb-3"><span id="productPrice" data-price-egp="1295">1295 EGP</span></h3>
+          <p id="productDesc" class="text-secondary">Premium hoodie with luxury feel, soft touch, and modern silhouette.</p>
+          <div class="mb-3"><div class="mb-2" data-ar="المقاس" data-en="Size">المقاس</div><div class="d-flex gap-2"><button class="btn btn-outline-dark">S</button><button class="btn btn-outline-dark">M</button><button class="btn btn-outline-dark">L</button></div></div>
+          <div class="mb-3"><div class="mb-2" data-ar="اللون" data-en="Color">اللون</div><div class="d-flex gap-2"><span class="rounded-circle d-inline-block" style="width:28px;height:28px;background:#d4af37;"></span><span class="rounded-circle d-inline-block" style="width:28px;height:28px;background:#222;"></span></div></div>
+          <div class="d-grid gap-2">
+            <button id="addMainBtn" class="btn-luxury btn-luxury-primary" data-add-to-cart data-id="s2" data-name="Studio Hoodie Adults" data-price="1295" data-ar="أضيفي للسلة" data-en="Add to Cart">أضيفي للسلة</button>
+            <button class="btn-luxury btn-luxury-ghost" data-ar="أضيفي للمفضلة" data-en="Add to Wishlist">أضيفي للمفضلة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cartBackdrop" class="cart-backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer p-3 d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0" data-ar="السلة" data-en="Cart">السلة</h5><button id="closeCartDrawer" class="btn btn-sm btn-outline-dark">×</button></div>
+    <div id="cartDrawerItems" class="flex-grow-1 overflow-auto"></div>
+    <div class="pt-3 border-top"><div class="d-flex justify-content-between mb-3"><strong data-ar="الإجمالي" data-en="Total">الإجمالي</strong><strong id="cartDrawerTotal">0 EGP</strong></div><a class="btn btn-warning w-100" href="cart.html" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</a></div>
+  </aside>
+
+  <script>
+    const products = {
+      s1: { name: "Dress Gold", price: 1850, desc: "Elegant premium dress for day and evening.", image: "assets/images/products/637706209_1502215931914293_118602376007146453_n.jpg" },
+      s2: { name: "Studio Hoodie Adults", price: 1295, desc: "Premium hoodie with luxury feel and soft touch.", image: "assets/images/products/637388011_1501691351966751_6057974875434916319_n.jpg" },
+      s3: { name: "Double Trouble Set", price: 2205, desc: "Complete premium set with modern fit.", image: "assets/images/products/637874640_1502600091875877_4203720293613917962_n.jpg" },
+      s4: { name: "Wild Teddy Jacket", price: 1645, desc: "Warm texture with premium winter style.", image: "assets/images/products/639738870_1502307105238509_3009951349022733149_n.jpg" },
+      s5: { name: "Solar Weave Kaftan", price: 2950, desc: "Ramadan-inspired flow and elegant details.", image: "assets/images/products/640245672_1502307111905175_7090762567639126795_n.jpg" },
+      s6: { name: "Kids Hoodie", price: 945, desc: "Comfortable kids hoodie with refined finishing.", image: "assets/images/products/640318372_1502571388545414_3948801949367580353_n.jpg" }
+    };
+
+    const id = new URLSearchParams(window.location.search).get("id");
+    if (id && products[id]) {
+      const p = products[id];
+      document.getElementById("productTitle").textContent = p.name;
+      const priceEl = document.getElementById("productPrice");
+      priceEl.dataset.priceEgp = String(p.price);
+      priceEl.textContent = `${p.price} EGP`;
+      document.getElementById("productDesc").textContent = p.desc;
+      document.getElementById("productMainImage").src = p.image;
+      const btn = document.getElementById("addMainBtn");
+      btn.dataset.id = id;
+      btn.dataset.name = p.name;
+      btn.dataset.price = String(p.price);
+    }
+
+    const mainImg = document.getElementById("productMainImage");
+    document.querySelectorAll(".product-thumb").forEach((thumb) => {
+      thumb.addEventListener("click", () => { mainImg.src = thumb.src; });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/language.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

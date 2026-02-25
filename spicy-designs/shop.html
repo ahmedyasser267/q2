@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop | SPICY</title>
+  <link rel="icon" href="assets/images/logo/logo-black-bg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="assets/css/style.css" rel="stylesheet" />
+  <link href="assets/css/rtl.css" rel="stylesheet" />
+  <link href="assets/css/responsive.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light navbar-luxury scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img class="logo-img" src="assets/images/logo/logo-black-bg.png" alt="SPICY logo" /></a>
+      <div class="d-flex gap-2 header-controls">
+        <button id="currencyToggle" class="btn btn-sm btn-outline-dark">EGP</button>
+        <button id="langAr" class="btn btn-sm btn-dark active">AR</button>
+        <button id="langEn" class="btn btn-sm btn-outline-dark">EN</button>
+        <a href="cart.html" class="btn btn-sm btn-outline-dark position-relative" data-open-cart><i class="bi bi-bag"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="section-title mt-4">
+        <div><h1 data-ar="متجر SPICY" data-en="SPICY Shop">متجر SPICY</h1><div class="section-underline"></div></div>
+        <a href="index.html" class="text-secondary" data-ar="الرجوع للرئيسية" data-en="Back to Home">الرجوع للرئيسية</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <form id="shopFilters" class="p-3 rounded-4 sticky-top border bg-white" style="top: 16px;">
+            <h5 class="mb-3" data-ar="الفلاتر" data-en="Filters">الفلاتر</h5>
+            <div class="mb-3">
+              <label class="form-label" for="category" data-ar="الفئة" data-en="Category">الفئة</label>
+              <select id="category" name="category" class="form-select">
+                <option value="all">All</option><option value="dress">Dress</option><option value="hoodie">Hoodie</option><option value="set">Set</option><option value="jacket">Jacket</option><option value="ramadan">Ramadan</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="size" data-ar="المقاس" data-en="Size">المقاس</label>
+              <select id="size" name="size" class="form-select">
+                <option value="all">All</option><option value="s">S</option><option value="m">M</option><option value="l">L</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="maxPrice" data-ar="أقصى سعر" data-en="Max Price">أقصى سعر</label>
+              <input id="maxPrice" name="maxPrice" type="range" class="form-range" min="500" max="3000" step="50" value="3000" />
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-9">
+          <div class="row g-4 products-grid">
+            <div class="col-6 col-lg-4 fade-in-up" data-product-card data-category="hoodie" data-price="1295" data-sizes="s,m,l"><article class="product-card"><div class="product-media"><img class="img-main" src="assets/images/products/637388011_1501691351966751_6057974875434916319_n.jpg" alt="Studio Hoodie Adults front" width="900" height="1200" loading="lazy" /><img class="img-hover" src="assets/images/products/637706209_1502215931914293_118602376007146453_n.jpg" alt="Studio Hoodie Adults back" width="900" height="1200" loading="lazy" /><button class="quick-buy btn btn-dark w-100" data-add-to-cart data-id="s2" data-name="Studio Hoodie Adults" data-price="1295" data-ar="أضيفي للسلة" data-en="Add to Cart">أضيفي للسلة</button></div><div class="p-3"><h6>Studio Hoodie Adults</h6><div class="d-flex align-items-center gap-2 mb-1"><span data-price-egp="1295">1295 EGP</span><small class="text-secondary text-decoration-line-through">1850</small></div><a class="product-meta-link" href="product.html?id=s2">عرض التفاصيل</a></div></article></div>
+            <div class="col-6 col-lg-4 fade-in-up" data-product-card data-category="set" data-price="2205" data-sizes="m,l"><article class="product-card"><div class="product-media"><img class="img-main" src="assets/images/products/637874640_1502600091875877_4203720293613917962_n.jpg" alt="Double Trouble Set front" width="900" height="1200" loading="lazy" /><img class="img-hover" src="assets/images/products/638647210_1502600088542544_2903916427365732122_n.jpg" alt="Double Trouble Set back" width="900" height="1200" loading="lazy" /><button class="quick-buy btn btn-dark w-100" data-add-to-cart data-id="s3" data-name="Double Trouble Set" data-price="2205">أضيفي للسلة</button></div><div class="p-3"><h6>Double Trouble Set</h6><div class="d-flex align-items-center gap-2 mb-1"><span data-price-egp="2205">2205 EGP</span><small class="text-secondary text-decoration-line-through">3150</small></div><a class="product-meta-link" href="product.html?id=s3">عرض التفاصيل</a></div></article></div>
+            <div class="col-6 col-lg-4 fade-in-up" data-product-card data-category="jacket" data-price="1645" data-sizes="m,l"><article class="product-card"><div class="product-media"><img class="img-main" src="assets/images/products/639738870_1502307105238509_3009951349022733149_n.jpg" alt="Wild Teddy Jacket front" width="900" height="1200" loading="lazy" /><img class="img-hover" src="assets/images/products/639897312_1502138188588734_2199826189457315791_n.jpg" alt="Wild Teddy Jacket back" width="900" height="1200" loading="lazy" /><button class="quick-buy btn btn-dark w-100" data-add-to-cart data-id="s4" data-name="Wild Teddy Jacket" data-price="1645">أضيفي للسلة</button></div><div class="p-3"><h6>Wild Teddy Jacket</h6><div class="d-flex align-items-center gap-2 mb-1"><span data-price-egp="1645">1645 EGP</span><small class="text-secondary text-decoration-line-through">2350</small></div><a class="product-meta-link" href="product.html?id=s4">عرض التفاصيل</a></div></article></div>
+            <div class="col-6 col-lg-4 fade-in-up" data-product-card data-category="ramadan" data-price="2950" data-sizes="s,m,l"><article class="product-card"><div class="product-media"><img class="img-main" src="assets/images/products/640245672_1502307111905175_7090762567639126795_n.jpg" alt="Solar Weave Kaftan front" width="900" height="1200" loading="lazy" /><img class="img-hover" src="assets/images/products/640318372_1502571388545414_3948801949367580353_n.jpg" alt="Solar Weave Kaftan back" width="900" height="1200" loading="lazy" /><button class="quick-buy btn btn-dark w-100" data-add-to-cart data-id="s5" data-name="Solar Weave Kaftan" data-price="2950">أضيفي للسلة</button></div><div class="p-3"><h6>Solar Weave Kaftan</h6><div class="d-flex align-items-center gap-2 mb-1"><span data-price-egp="2950">2950 EGP</span></div><a class="product-meta-link" href="product.html?id=s5">عرض التفاصيل</a></div></article></div>
+            <div class="col-6 col-lg-4 fade-in-up" data-product-card data-category="dress" data-price="1850" data-sizes="s,m,l"><article class="product-card"><div class="product-media"><img class="img-main" src="assets/images/products/637706209_1502215931914293_118602376007146453_n.jpg" alt="Dress Gold front" width="900" height="1200" loading="lazy" /><img class="img-hover" src="assets/images/products/640245672_1502307111905175_7090762567639126795_n.jpg" alt="Dress Gold back" width="900" height="1200" loading="lazy" /><button class="quick-buy btn btn-dark w-100" data-add-to-cart data-id="s1" data-name="Dress Gold" data-price="1850">أضيفي للسلة</button></div><div class="p-3"><h6>Dress Gold</h6><div class="d-flex align-items-center gap-2 mb-1"><span data-price-egp="1850">1850 EGP</span><small class="text-secondary text-decoration-line-through">2150</small></div><a class="product-meta-link" href="product.html?id=s1">عرض التفاصيل</a></div></article></div>
+            <div class="col-6 col-lg-4 fade-in-up" data-product-card data-category="hoodie" data-price="945" data-sizes="s,m"><article class="product-card"><div class="product-media"><img class="img-main" src="assets/images/products/640318372_1502571388545414_3948801949367580353_n.jpg" alt="Kids Hoodie front" width="900" height="1200" loading="lazy" /><img class="img-hover" src="assets/images/products/637388011_1501691351966751_6057974875434916319_n.jpg" alt="Kids Hoodie back" width="900" height="1200" loading="lazy" /><button class="quick-buy btn btn-dark w-100" data-add-to-cart data-id="s6" data-name="Kids Hoodie" data-price="945">أضيفي للسلة</button></div><div class="p-3"><h6>Kids Hoodie</h6><div class="d-flex align-items-center gap-2 mb-1"><span data-price-egp="945">945 EGP</span><small class="text-secondary text-decoration-line-through">1350</small></div><a class="product-meta-link" href="product.html?id=s6">عرض التفاصيل</a></div></article></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cartBackdrop" class="cart-backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer p-3 d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0" data-ar="السلة" data-en="Cart">السلة</h5><button id="closeCartDrawer" class="btn btn-sm btn-outline-dark">×</button></div>
+    <div id="cartDrawerItems" class="flex-grow-1 overflow-auto"></div>
+    <div class="pt-3 border-top"><div class="d-flex justify-content-between mb-3"><strong data-ar="الإجمالي" data-en="Total">الإجمالي</strong><strong id="cartDrawerTotal">0 EGP</strong></div><a class="btn btn-warning w-100" href="cart.html" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</a></div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/language.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/filters.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
