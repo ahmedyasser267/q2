@@ -21,6 +21,17 @@
     height: 36px;
   }
 
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+
+  .header-controls .btn,
+  .header-controls a {
+    min-height: 44px;
+  }
+
   .btn-luxury {
     width: 100%;
     text-align: center;
@@ -34,5 +45,26 @@
 
   .cart-drawer {
     width: 100%;
+  }
+
+  .product-main-figure {
+    border-radius: 14px;
+    aspect-ratio: 1 / 1.2;
+  }
+
+  .product-main-figure-compact {
+    max-height: 500px;
+  }
+
+  .product-main-image {
+    object-position: center 14%;
+  }
+
+  .product-thumb-row .col-3 {
+    width: 50%;
+  }
+
+  .product-info-card {
+    border-radius: 14px;
   }
 }

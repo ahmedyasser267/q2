@@ -58,11 +58,23 @@
   };
 
   const wireCardNavigation = () => {
+    const handleNavigate = (card, e) => {
+      if (!card) return;
+      if (e.target.closest("button, a, input, select, textarea, label")) return;
+      const link = card.dataset.link;
+      if (link) window.location.href = link;
+    };
+
     document.querySelectorAll(".product-card[data-link]").forEach((card) => {
+      card.tabIndex = 0;
       card.addEventListener("click", (e) => {
-        if (e.target.closest("button, a, input, select, textarea, label")) return;
-        const link = card.dataset.link;
-        if (link) window.location.href = link;
+        handleNavigate(card, e);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleNavigate(card, e);
+        }
       });
     });
 
@@ -71,10 +83,24 @@
       const id = btn?.dataset?.id;
       if (!id) return;
       card.dataset.link = `product.html?id=${id}`;
+      card.tabIndex = 0;
       card.addEventListener("click", (e) => {
-        if (e.target.closest("button, a, input, select, textarea, label")) return;
-        window.location.href = `product.html?id=${id}`;
+        handleNavigate(card, e);
       });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleNavigate(card, e);
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      const card = e.target.closest(".product-card[data-link]");
+      if (!card) return;
+      if (e.target.closest("button, a, input, select, textarea, label")) return;
+      const link = card.dataset.link;
+      if (link) window.location.href = link;
     });
   };
 
@@ -103,6 +129,161 @@
     apply();
   };
 
+  const initLuxuryCursor = () => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document.body.classList.add("cursor-luxury");
+
+    const dot = document.createElement("div");
+    dot.className = "lux-cursor-dot";
+
+    const ring = document.createElement("div");
+    ring.className = "lux-cursor-ring";
+
+    const aura = document.createElement("div");
+    aura.className = "lux-cursor-aura";
+
+    document.body.append(aura, ring, dot);
+
+    const interactiveSel = "a, button, .product-card, .nav-link, [role='button']";
+    const ctaSel = "[data-add-to-cart]";
+    const imageSel = ".product-media, .product-main-figure, .category-card, .lookbook-card, .instagram-grid a, .instagram-grid img";
+    const textSel = "input, textarea, select, [contenteditable='true']";
+
+    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const dotPos = { x: mouse.x, y: mouse.y };
+    const ringPos = { x: mouse.x, y: mouse.y };
+    const auraPos = { x: mouse.x, y: mouse.y };
+
+    let currentMagnetic = null;
+    let isVisible = true;
+
+    const setState = () => {
+      ring.textContent = "";
+    };
+
+    const clearState = () => {
+      document.body.classList.remove("cursor-hover", "cursor-shimmer", "cursor-cta", "cursor-image", "cursor-text");
+      currentMagnetic = null;
+      setState();
+    };
+
+    const applyStateFromElement = (element) => {
+      clearState();
+      if (!element) return;
+
+      const textTarget = element.closest(textSel);
+      if (textTarget) {
+        document.body.classList.add("cursor-text");
+        return;
+      }
+
+      const ctaTarget = element.closest(ctaSel);
+      if (ctaTarget) {
+        document.body.classList.add("cursor-hover", "cursor-shimmer", "cursor-cta");
+        currentMagnetic = ctaTarget;
+        setState();
+        return;
+      }
+
+      const imageTarget = element.closest(imageSel);
+      if (imageTarget) {
+        document.body.classList.add("cursor-image");
+        setState();
+        return;
+      }
+
+      const interactiveTarget = element.closest(interactiveSel);
+      if (interactiveTarget) {
+        document.body.classList.add("cursor-hover", "cursor-shimmer");
+        currentMagnetic = interactiveTarget;
+        setState();
+      }
+    };
+
+    const syncStateAtPointer = () => {
+      const el = document.elementFromPoint(mouse.x, mouse.y);
+      applyStateFromElement(el);
+    };
+
+    document.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      if (!isVisible) {
+        isVisible = true;
+        dot.style.opacity = "1";
+        ring.style.opacity = "1";
+        aura.style.opacity = "1";
+      }
+      syncStateAtPointer();
+    });
+
+    document.addEventListener("selectionchange", () => {
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed) {
+        document.body.classList.add("cursor-text");
+        currentMagnetic = null;
+        setState();
+      } else {
+        syncStateAtPointer();
+      }
+    });
+
+    window.addEventListener("mouseout", (e) => {
+      if (e.relatedTarget) return;
+      isVisible = false;
+      dot.style.opacity = "0";
+      ring.style.opacity = "0";
+      aura.style.opacity = "0";
+    });
+
+    const animate = () => {
+      const textMode = document.body.classList.contains("cursor-text");
+
+      let targetX = mouse.x;
+      let targetY = mouse.y;
+
+      if (!textMode && currentMagnetic) {
+        const rect = currentMagnetic.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        targetX = centerX + (mouse.x - centerX) * 0.16;
+        targetY = centerY + (mouse.y - centerY) * 0.16;
+      }
+
+      dotPos.x += (mouse.x - dotPos.x) * 0.45;
+      dotPos.y += (mouse.y - dotPos.y) * 0.45;
+      ringPos.x += (targetX - ringPos.x) * 0.2;
+      ringPos.y += (targetY - ringPos.y) * 0.2;
+      auraPos.x += (targetX - auraPos.x) * 0.1;
+      auraPos.y += (targetY - auraPos.y) * 0.1;
+
+      dot.style.left = `${dotPos.x}px`;
+      dot.style.top = `${dotPos.y}px`;
+      ring.style.left = `${ringPos.x}px`;
+      ring.style.top = `${ringPos.y}px`;
+      aura.style.left = `${auraPos.x}px`;
+      aura.style.top = `${auraPos.y}px`;
+
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+  };
+
+  const wireCategoryNavigation = () => {
+    document.querySelectorAll(".category-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("button, input, select, textarea, label")) return;
+        const link = card.closest("a[href]") || card.querySelector("a[href]");
+        if (link?.href) {
+          window.location.href = link.href;
+        }
+      });
+    });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     language.apply(localStorage.getItem("sd_lang") || "ar");
     cart.updateBadges();
@@ -111,7 +292,10 @@
     wireCartDrawer();
     wireAddToCart();
     wireCardNavigation();
+    wireCategoryNavigation();
     wireCurrency();
+    // Custom cursor disabled per latest UX request.
+    // initLuxuryCursor();
     if (window.initAnimations) window.initAnimations();
     if (window.initShopFilters) window.initShopFilters();
   });

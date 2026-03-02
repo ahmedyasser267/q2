@@ -30,7 +30,7 @@ function initAnimations() {
   const preloader = document.getElementById("preloader");
   if (preloader) {
     window.addEventListener("load", () => {
-      setTimeout(() => preloader.classList.add("hidden"), 600);
+      setTimeout(() => preloader.classList.add("hidden"), 1100);
     });
   }
 }

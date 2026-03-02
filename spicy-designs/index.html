@@ -19,7 +19,12 @@
   <link href="assets/css/responsive.css" rel="stylesheet" />
 </head>
 <body>
-  <div id="preloader" class="preloader"><img src="assets/images/logo/logo-black-bg.png" alt="SPICY logo" /></div>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <p class="preloader-brand">SPICY</p>
+      <div class="preloader-line"><span></span></div>
+    </div>
+  </div>
 
   <div class="announcement">
     <div class="announcement-track">
@@ -41,6 +46,16 @@
           <li class="nav-item"><a class="nav-link nav-link-luxury" href="contact.html" data-ar="تواصل" data-en="Contact">تواصل</a></li>
         </ul>
         <div class="d-flex align-items-center gap-2 header-controls">
+          <div class="header-search d-none d-xl-flex align-items-center">
+            <i class="bi bi-search"></i>
+            <input
+              type="search"
+              data-ar-placeholder="ابحثي عن منتج"
+              data-en-placeholder="Search products"
+              placeholder="ابحثي عن منتج"
+              aria-label="Search"
+            />
+          </div>
           <button id="currencyToggle" class="btn btn-sm btn-outline-dark">EGP</button>
           <button id="langAr" class="btn btn-sm btn-dark active">AR</button>
           <button id="langEn" class="btn btn-sm btn-outline-dark">EN</button>
@@ -230,6 +245,72 @@
                 <button class="quick-buy btn btn-dark w-100" data-add-to-cart data-id="s5" data-name="Solar Weave Kaftan" data-price="2950" data-ar="أضيفي للسلة" data-en="Add to Cart">أضيفي للسلة</button>
               </div>
               <div class="p-3"><h6>Solar Weave Kaftan</h6><div class="d-flex align-items-center gap-2"><span data-price-egp="2950">2950 EGP</span></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 reveal">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="lookbook-card">
+              <img src="assets/images/products/639897312_1502138188588734_2199826189457315791_n.jpg" alt="SPICY lookbook editorial" loading="lazy" />
+              <div class="lookbook-content">
+                <p class="section-kicker text-white mb-2" data-ar="قصة العلامة" data-en="Brand Story">قصة العلامة</p>
+                <h3 class="mb-2" data-ar="تصميم قوي بتفاصيل ناعمة" data-en="Strong Design, Soft Details">تصميم قوي بتفاصيل ناعمة</h3>
+                <p class="mb-0" data-ar="نصمم قطعًا يومية بإحساس فاخر حتى تشعري أنك مختلفة في كل ظهور." data-en="We craft elevated everyday pieces so every look feels premium and unforgettable.">نصمم قطعًا يومية بإحساس فاخر حتى تشعري أنك مختلفة في كل ظهور.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="newsletter p-4 p-lg-5 h-100 d-flex flex-column justify-content-center">
+              <p class="section-kicker mb-2" data-ar="النشرة البريدية" data-en="Newsletter">النشرة البريدية</p>
+              <h3 class="mb-3" data-ar="كوني أول من يعرف الإطلاقات الجديدة" data-en="Be First to Know New Drops">كوني أول من يعرف الإطلاقات الجديدة</h3>
+              <p class="text-secondary mb-4" data-ar="اشتركي الآن لتحصلي على عروض خاصة، إصدارات محدودة، ودعوات حصرية." data-en="Join for private offers, limited releases, and exclusive invites.">اشتركي الآن لتحصلي على عروض خاصة، إصدارات محدودة، ودعوات حصرية.</p>
+              <form class="d-flex flex-column flex-sm-row gap-2">
+                <input
+                  class="form-control form-control-lg"
+                  type="email"
+                  data-ar-placeholder="البريد الإلكتروني"
+                  data-en-placeholder="Email Address"
+                  placeholder="البريد الإلكتروني"
+                />
+                <button class="btn-luxury btn-luxury-primary" type="button" data-ar="اشترك الآن" data-en="Subscribe">اشترك الآن</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 reveal">
+      <div class="container">
+        <div class="section-title">
+          <div><h2 data-ar="آراء العملاء" data-en="Client Reviews">آراء العملاء</h2><div class="section-underline"></div></div>
+          <span class="text-secondary small" data-ar="تقييم حقيقي من عملاء SPICY" data-en="Real voices from SPICY clients">تقييم حقيقي من عملاء SPICY</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <article class="review-card h-100">
+              <div class="text-warning mb-2">★★★★★</div>
+              <p class="mb-2" data-ar="الخامة ممتازة جدًا والتفصيل مظبوط. اللبس فعلاً يدي حضور قوي." data-en="Excellent fabric and fit. The outfit truly gives a strong presence.">الخامة ممتازة جدًا والتفصيل مظبوط. اللبس فعلاً يدي حضور قوي.</p>
+              <small class="text-secondary">- Nour A.</small>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="review-card h-100">
+              <div class="text-warning mb-2">★★★★★</div>
+              <p class="mb-2" data-ar="التغليف أنيق والشحن سريع، وكل التفاصيل شكلها براند فاخر." data-en="Elegant packaging, fast delivery, and details that feel truly luxury brand level.">التغليف أنيق والشحن سريع، وكل التفاصيل شكلها براند فاخر.</p>
+              <small class="text-secondary">- Salma K.</small>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="review-card h-100">
+              <div class="text-warning mb-2">★★★★★</div>
+              <p class="mb-2" data-ar="ألوان القطع واقعية زي الصور والمقاسات واضحة جدًا." data-en="Colors match the photos and sizing is very clear and accurate.">ألوان القطع واقعية زي الصور والمقاسات واضحة جدًا.</p>
+              <small class="text-secondary">- Mariam H.</small>
             </article>
           </div>
         </div>

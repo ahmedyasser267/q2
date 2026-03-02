@@ -30,16 +30,28 @@
       </div>
       <div class="row g-4">
         <div class="col-lg-8">
-          <div id="cartPageItems" class="rounded-4 p-3 border bg-white"></div>
+          <div id="cartPageItems" class="rounded-4 p-3 border bg-white shadow-sm"></div>
         </div>
         <div class="col-lg-4">
-          <div class="rounded-4 p-3 border bg-white">
+          <div class="rounded-4 p-3 border bg-white shadow-sm cart-summary-card">
             <h5 class="mb-3" data-ar="ملخص الطلب" data-en="Summary">ملخص الطلب</h5>
             <div class="d-flex justify-content-between mb-2"><span data-ar="الإجمالي الفرعي" data-en="Subtotal">الإجمالي الفرعي</span><strong id="cartPageTotal">0 EGP</strong></div>
+            <div class="d-flex justify-content-between mb-2"><span data-ar="رسوم الشحن" data-en="Shipping">رسوم الشحن</span><strong id="shippingFee">0 EGP</strong></div>
+            <div class="d-flex justify-content-between mb-3"><span data-ar="الخصم" data-en="Discount">الخصم</span><strong id="cartDiscount">- 0 EGP</strong></div>
             <div class="mb-3">
               <div class="small text-secondary mb-1" data-ar="التقدم للشحن المجاني" data-en="Free shipping progress">التقدم للشحن المجاني</div>
               <div class="progress" role="progressbar"><div id="shippingProgress" class="progress-bar bg-warning" style="width:0%"></div></div>
+              <div class="small mt-2 text-secondary" id="shippingMessage" data-ar="أضيفي 3000 جنيه للحصول على شحن مجاني" data-en="Add 3000 EGP to unlock free shipping">أضيفي 3000 جنيه للحصول على شحن مجاني</div>
             </div>
+            <div class="mb-3">
+              <label class="form-label small mb-1" for="couponInput" data-ar="كوبون الخصم" data-en="Promo Code">كوبون الخصم</label>
+              <div class="d-flex gap-2">
+                <input id="couponInput" class="form-control" type="text" data-ar-placeholder="اكتبي الكوبون" data-en-placeholder="Enter code" placeholder="اكتبي الكوبون" />
+                <button id="applyCoupon" class="btn btn-outline-dark" type="button" data-ar="تطبيق" data-en="Apply">تطبيق</button>
+              </div>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between mb-3 fs-5"><span data-ar="الإجمالي النهائي" data-en="Final Total">الإجمالي النهائي</span><strong id="finalTotal">0 EGP</strong></div>
             <button class="btn btn-dark w-100" data-ar="إتمام الشراء" data-en="Proceed to Checkout">إتمام الشراء</button>
           </div>
         </div>
@@ -71,6 +83,15 @@
     const list = document.getElementById("cartPageItems");
     const total = document.getElementById("cartPageTotal");
     const progress = document.getElementById("shippingProgress");
+    const finalTotal = document.getElementById("finalTotal");
+    const shippingFee = document.getElementById("shippingFee");
+    const shippingMessage = document.getElementById("shippingMessage");
+    const discountOutput = document.getElementById("cartDiscount");
+    const couponInput = document.getElementById("couponInput");
+    const applyCoupon = document.getElementById("applyCoupon");
+    let discountValue = 0;
+
+    const formatMoney = (value) => `${Number(value).toFixed(0)} EGP`;
 
     function render() {
       const isAr = document.documentElement.lang !== "en";
@@ -83,30 +104,60 @@
           </div>
         `;
         total.textContent = "0 EGP";
+        finalTotal.textContent = "0 EGP";
+        shippingFee.textContent = "0 EGP";
+        discountOutput.textContent = "- 0 EGP";
+        shippingMessage.textContent = isAr ? "أضيفي 3000 جنيه للحصول على شحن مجاني" : "Add 3000 EGP to unlock free shipping";
         progress.style.width = "0%";
         return;
       }
       list.innerHTML = cart.items.map((item) => `
-        <div class="d-flex justify-content-between align-items-center border-bottom border-secondary-subtle py-3 gap-2">
+        <div class="cart-item d-flex justify-content-between align-items-center py-2 gap-2 mb-2">
           <div class="d-flex align-items-center gap-3">
             <img src="${imageMap[item.id] || imageMap.s2}" alt="${item.name}" width="64" height="64" class="rounded-3 object-fit-cover" />
             <div>
               <div class="fw-semibold">${item.name}</div>
-              <div class="small text-secondary">${item.price} EGP</div>
+              <div class="small text-secondary">${formatMoney(item.price)}</div>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-2">
-            <button class="btn btn-sm btn-outline-dark" data-minus="${item.id}">-</button>
-            <span>${item.qty}</span>
-            <button class="btn btn-sm btn-outline-dark" data-plus="${item.id}">+</button>
+          <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+            <div class="qty-control">
+              <button type="button" aria-label="Decrease" data-minus="${item.id}">-</button>
+              <span>${item.qty}</span>
+              <button type="button" aria-label="Increase" data-plus="${item.id}">+</button>
+            </div>
             <button class="btn btn-sm btn-outline-danger" data-remove="${item.id}">x</button>
           </div>
         </div>
       `).join("");
       const t = cart.getTotal();
-      total.textContent = `${t.toFixed(0)} EGP`;
+      const ship = t >= 3000 ? 0 : 120;
+      const grand = Math.max(0, t + ship - discountValue);
+      total.textContent = formatMoney(t);
+      shippingFee.textContent = formatMoney(ship);
+      discountOutput.textContent = `- ${formatMoney(discountValue)}`;
+      finalTotal.textContent = formatMoney(grand);
+      shippingMessage.textContent =
+        ship === 0
+          ? (isAr ? "مبروك! الشحن مجاني لطلبك." : "Congrats! Free shipping unlocked.")
+          : (isAr ? `أضيفي ${formatMoney(3000 - t)} للحصول على شحن مجاني` : `Add ${formatMoney(3000 - t)} to unlock free shipping`);
       progress.style.width = `${Math.min((t / 3000) * 100, 100)}%`;
     }
+
+    applyCoupon?.addEventListener("click", () => {
+      const code = (couponInput?.value || "").trim().toUpperCase();
+      const isAr = document.documentElement.lang !== "en";
+      if (code === "SPICY10") {
+        discountValue = 150;
+        alert(isAr ? "تم تطبيق كوبون SPICY10 بنجاح." : "SPICY10 applied successfully.");
+      } else {
+        discountValue = 0;
+        if (code) {
+          alert(isAr ? "الكوبون غير صالح حالياً." : "Promo code is not valid right now.");
+        }
+      }
+      render();
+    });
 
     document.addEventListener("click", (e) => {
       const plus = e.target.closest("[data-plus]");

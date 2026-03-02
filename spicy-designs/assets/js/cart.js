@@ -52,6 +52,9 @@ class SpicyCart {
     if (!list || !total) return;
     const isAr = document.documentElement.lang !== "en";
 
+    const formatMoney = (value) =>
+      new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Number(value || 0));
+
     if (!this.items.length) {
       list.innerHTML = `<p class="text-secondary small mb-0">${isAr ? "السلة فارغة." : "Cart is empty."}</p>`;
       total.textContent = "0 EGP";
@@ -64,13 +67,13 @@ class SpicyCart {
         <div class="d-flex justify-content-between align-items-center border-bottom border-secondary-subtle py-2">
           <div>
             <div class="fw-semibold">${item.name}</div>
-            <div class="small text-secondary">${item.qty} × ${item.price} EGP</div>
+            <div class="small text-secondary">${item.qty} × ${formatMoney(item.price)} EGP</div>
           </div>
-          <button class="btn btn-sm btn-outline-light" data-remove-id="${item.id}">×</button>
+          <button class="btn btn-sm btn-outline-dark" data-remove-id="${item.id}">×</button>
         </div>`
       )
       .join("");
-    total.textContent = `${this.getTotal().toFixed(0)} EGP`;
+    total.textContent = `${formatMoney(this.getTotal())} EGP`;
   }
 }
 
